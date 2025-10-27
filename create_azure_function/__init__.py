@@ -2,25 +2,31 @@
 
 import logging
 import azure.functions as func
-import pyodbc
+import pymssql
 from .sum import add_numbers  # if sum.py is in same folder
 
 def main(req: func.HttpRequest) -> func.HttpResponse:
     logging.info("HTTP trigger function processed a request to calculate sums.")
 
     # Azure SQL connection details
-    conn_str = (
-        "Driver={ODBC Driver 18 for SQL Server};"
-        "Server=tcp:loan-sql.database.windows.net, 1433;"
-        "Database=loan_db;"
-        "Uid=sqladmin;"
-        "Pwd=Password1;"
-        "Encrypt=yes;TrustServerCertificate=no;"
-        "Connection Timeout=30;"
-    )
+    # conn_str = (
+    #     "Driver={ODBC Driver 18 for SQL Server};"
+    #     "Server=tcp:loan-sql.database.windows.net, 1433;"
+    #     "Database=loan_db;"
+    #     "Uid=sqladmin;"
+    #     "Pwd=Password1;"
+    #     "Encrypt=yes;TrustServerCertificate=no;"
+    #     "Connection Timeout=30;"
+    # )
 
+    server = "loan-sql-server.database.windows.net"
+    database = "loan_db"
+    username = "sqladmin"
+    password = "Password1"
+
+    # password = os.environ["SQL_PASSWORD"]  # store securely in App Settings
     try:
-        conn = pyodbc.connect(conn_str)
+        conn = pymssql.connect(server, username, password, database)
         cursor = conn.cursor()
         logging.info("Connected to Azure SQL Database.")
 
