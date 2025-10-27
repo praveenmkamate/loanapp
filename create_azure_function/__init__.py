@@ -19,7 +19,7 @@ def main(req: func.HttpRequest) -> func.HttpResponse:
     #     "Connection Timeout=30;"
     # )
 
-    server = "loan-sql-server.database.windows.net"
+    server = "loan-sql.database.windows.net"
     database = "loan_db"
     username = "sqladmin"
     password = "Password1"
@@ -42,7 +42,7 @@ def main(req: func.HttpRequest) -> func.HttpResponse:
             record_id, int1, int2 = row
             result = add_numbers(int1, int2)
             logging.info(f"Updating row {record_id}: {int1} + {int2} = {result}")
-            cursor.execute("UPDATE loan SET sum = ? WHERE id = ?", (result, record_id))
+            cursor.execute("UPDATE loan SET sum = %s WHERE id = %s", (result, record_id))
 
         conn.commit()
         message = f"✅ Updated {len(rows)} rows successfully."
